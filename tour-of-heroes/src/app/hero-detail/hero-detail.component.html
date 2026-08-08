@@ -1,0 +1,57 @@
+<div *ngIf="hero">
+
+  <h2>{{ hero.name | uppercase }} Details</h2>
+  <div><span>id: </span>{{ hero.id }}</div>
+  
+  <div>
+        <label for="hero-name">Hero name:</label>
+        <input id="hero-name" [(ngModel)]="hero.name" placeholder="Hero name" />
+  </div>
+
+  <form  [formGroup]="heroForm" (ngSubmit)="save()">
+
+    <ng-container *ngIf="hero.id === 15;">
+      <div [formGroup]="heroForm">
+        
+        <div>
+          <label for="power">Power:</label>
+          <input id="power" type="number" formControlName="power" />
+        </div>
+
+        <div>
+          <label for="energy">Super Attack Energy:</label>
+          <input id="energy" type="number" formControlName="energy" />
+        </div>
+
+        <div>
+          <label for="weapon">Weapon:</label>
+          <input id="weapon" formControlName="weapon" />
+        </div>
+
+        <div>
+          <label for="armor">Armor:</label>
+          <input id="armor" formControlName="armor" />
+        </div>
+
+        <div>
+          <label for="speed">Speed:</label>
+          <input id="speed" formControlName="speed" />
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- <ng-template #basicForm>
+      <h2>{{ hero.name | uppercase }} Details</h2>
+      <div><span>id: </span>{{ hero.id }}</div>
+      <div>
+        <label for="hero-name">Hero name:</label>
+        <input id="hero-name" [(ngModel)]="hero.name" placeholder="Hero name" />
+      </div>
+    </ng-template> -->
+
+    <button type="button" (click)="goBack()">go back</button>
+    <button type="submit" >save</button>
+
+  </form>
+</div>
+
